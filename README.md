@@ -9,18 +9,19 @@ The project combines time-series forecasting models, weather data, astronomical 
 - Analyse historical weather and astronomical data.
 - Identify patterns in stargazing suitability over time.
 - Forecast upcoming stargazing opportunities.
-- Compare forecasting models using standard evaluation metrics.
+- Compare different forecasting models using standard evaluation metrics.
 - Present predictions through an interactive web application.
 
 ## 🧠 Forecasting Models
 
-The project explores three time-series forecasting approaches:
+The project explores four time-series forecasting approaches:
 
 | Model | Description |
 |---|---|
-| ARIMA | Models non-seasonal time-series patterns |
-| SARIMA | Models seasonal and non-seasonal patterns |
-| Holt-Winters | Uses level, trend and seasonality |
+| Naive Forecasting | Uses the last observed value as the forecast for future periods. |
+| ARIMA | Models non-seasonal time-series patterns using past values and forecast errors. |
+| SARIMA | Models both seasonal and non-seasonal patterns. |
+| Holt-Winters | Uses level, trend and seasonality for forecasting. |
 
 ### Model Evaluation Metrics
 
@@ -50,7 +51,7 @@ Lower error values generally indicate better forecasting performance. The best m
 | Component | Technologies |
 |---|---|
 | Programming Language | Python |
-| Time Series Models | ARIMA, SARIMA, Holt-Winters |
+| Time Series Models | Naive, ARIMA, SARIMA, Holt-Winters |
 | Backend | FastAPI |
 | Frontend | React, Vite |
 | Data Processing | Pandas, NumPy |
@@ -61,16 +62,14 @@ Lower error values generally indicate better forecasting performance. The best m
 
 ## 🏗️ System Architecture
 
-The application follows a full-stack architecture:
-
 1. **Data Collection:** Weather information is obtained using Open-Meteo.
 2. **Data Processing:** Historical and forecast data are processed for analysis.
 3. **Astronomical Calculations:** Skyfield is used for astronomical darkness and moon illumination calculations.
-4. **Forecasting:** Time-series models analyse historical patterns and generate forecasts.
+4. **Forecasting:** Four time-series forecasting approaches analyse historical patterns and generate forecasts.
 5. **Backend:** FastAPI provides endpoints to process and serve data.
-6. **Frontend:** React and Vite display the results through an interactive dashboard.
+6. **Frontend:** React and Vite display results through an interactive dashboard.
 
-The stargazing suitability score uses a documented 70/20/10 weather and astronomy-based formula. It is a proxy score, not a direct measurement of sky quality, and does not account for light pollution or local observations.
+The stargazing suitability score uses a documented 70/20/10 weather and astronomy-based formula. It is a proxy score, not a direct measurement of sky quality.
 
 ## 📂 Project Structure
 
@@ -91,7 +90,6 @@ stargazing-time-series-forecasting/
 │   └── requirements.txt
 │
 ├── frontend/
-│
 ├── Stargazing_Prediction_Model_Phase2.ipynb
 ├── forecast_results.csv
 ├── historical_night_rankings.csv
@@ -107,17 +105,14 @@ stargazing-time-series-forecasting/
 
 ### Prerequisites
 
-- Python installed
-- Node.js and npm installed
-- Git installed
+- Python
+- Node.js and npm
+- Git
 
 ### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Jagriti1905/stargazing-time-series-forecasting.git
-```
-
-```bash
 cd stargazing-time-series-forecasting
 ```
 
@@ -125,15 +120,10 @@ cd stargazing-time-series-forecasting
 
 ```bash
 cd backend
-```
-
-Create a virtual environment:
-
-```bash
 python -m venv .venv
 ```
 
-Activate it on Windows PowerShell:
+Activate on Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
@@ -145,75 +135,55 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Start the backend server:
+Start the backend:
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-Backend URL:
+Backend URL: `http://localhost:8000`
 
-`http://localhost:8000`
-
-API documentation:
-
-`http://localhost:8000/docs`
+API documentation: `http://localhost:8000/docs`
 
 ### 3. Setup the Frontend
 
-Open a second terminal from the project root:
+Open a second terminal:
 
 ```bash
 cd frontend
-```
-
-Install dependencies:
-
-```bash
 npm install
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-Open the local URL displayed by Vite (normally `http://localhost:5173`).
+Open the local URL displayed by Vite.
 
 ## 🔗 API Endpoints
-
-The backend provides the following endpoints:
 
 | Endpoint | Purpose |
 |---|---|
 | `/docs` | Interactive API documentation |
-| `/api/historical/previous-week` | Previous week's weather and suitability data |
+| `/api/historical/previous-week` | Previous week's historical data |
 | `/api/historical/summary` | Historical summary |
 | `/api/models` | Model information |
 | `/api/model-forecast` | Model forecast data |
 
-The application also includes health and other API functionality where implemented.
-
 ## 📊 Project Outputs
-
-The repository includes:
 
 - `forecast_results.csv` – Forecast output data.
 - `historical_night_rankings.csv` – Historical night rankings.
-- `live_seven_day_stargazing_forecast.csv` – Live seven-day forecast data.
-- `model_comparison.csv` – Model comparison data.
-- `next_7_day_model_forecast.csv` – Upcoming seven-day model forecasts.
+- `live_seven_day_stargazing_forecast.csv` – Live seven-day forecast.
+- `model_comparison.csv` – Forecasting model comparison.
+- `next_7_day_model_forecast.csv` – Upcoming seven-day forecasts.
 - `stargazing_summary.json` – Stargazing summary information.
 
 ## 🔮 Future Scope
 
 - Integrate real-time cloud coverage and visibility data.
 - Include light pollution information.
-- Improve forecasting accuracy through additional features.
+- Improve forecasting accuracy using additional features.
 - Deploy the application on a cloud platform.
 - Add location-based personalized stargazing recommendations.
-- Improve the dashboard with additional visualizations.
+- Improve dashboard visualizations.
 
 ## 👩‍💻 Author
 
